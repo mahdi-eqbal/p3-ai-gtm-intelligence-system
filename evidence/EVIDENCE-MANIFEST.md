@@ -1,4 +1,4 @@
-﻿# P3 Evidence Manifest
+# P3 Evidence Manifest
 
 ## Core Clay Evidence
 
@@ -35,4 +35,4 @@ Dedicated queue for accounts requiring human validation.
 ## Export Evidence
 
 exports/actionable-accounts.csv
-Delivery-ready actionable-account dataset exported from Clay.
+Historical actionable-account dataset exported from Clay. Preserved unchanged as evidence; revalidate before operational use. See [independent export audit](../docs/review-notes.md).
