@@ -1,4 +1,10 @@
-﻿# Account Research Schema
+# Account Research Schema
+
+## Observed historical response contract
+
+The exported Claygent JSON contains eleven string fields: `company_name`, `domain`, `icp_fit`, `icp_fit_reason`, `recent_signal`, `signal_evidence`, `why_now`, `likely_gtm_problem`, `primary_persona`, `confidence`, and `uncertainty_notes`. Observed fit and confidence labels include `Strong` and `High`. The offline audit validates this observed contract. The richer schema below is the intended design, not a claim that every field was returned by Claygent.
+
+## Target schema
 
 Each account should produce a structured research record.
 
@@ -101,7 +107,7 @@ Examples:
 
 - fit_score
 - signal_score
-- evidence_score
+- confidence_score (historical numeric component; independent evidence quality remains a review concern)
 - timing_score
 - total_priority_score
 - priority_tier
