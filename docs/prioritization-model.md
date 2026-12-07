@@ -1,4 +1,4 @@
-﻿# Prioritization Model
+# Prioritization Model
 
 ## Score Components
 
@@ -17,12 +17,14 @@ Moderate signal = 12
 Weak / stale signal = 5
 No useful signal = 0
 
-### Evidence Score
+### Confidence Score (historical export)
 
-High-quality evidence = 20
-Medium-quality evidence = 12
-Low-quality evidence = 5
-No evidence = 0
+High = 20
+Medium = 12
+Low = 5
+No confidence / unavailable = 0
+
+The observed export uses the AI confidence component (`Confidence Score`); confidence is not independently verified evidence quality. Evidence quality belongs in the separate review gate. These values document the intended component mapping; the complete original Clay formula is not exported.
 
 ### Timing Score
 
@@ -46,4 +48,4 @@ Review = below 40 or confidence exception
 
 A high numerical score does not override low-confidence or conflicting evidence.
 
-Low-confidence high-score accounts must be sent to Review.
+Low-confidence high-score accounts must be sent to Review. The offline reference audit also requires review for uncertain notes, missing direct source URLs, missing/invalid matched signal dates and timing-score drift. Numeric tier and approval disposition are separate. See [review notes](review-notes.md).
