@@ -1,4 +1,4 @@
-﻿name: Repository Quality Checks
+name: Repository Quality Checks
 
 on:
   push:
@@ -56,6 +56,14 @@ jobs:
 
           print(f"\nValidated {len(files)} JSON file(s).")
           PY
+
+      - name: Run offline export audit self-tests
+        shell: bash
+        run: node scripts/audit-export.js --self-test
+
+      - name: Audit historical export integrity
+        shell: bash
+        run: node scripts/audit-export.js evidence/exports/actionable-accounts.csv --as-of 2026-12-07T00:00:00Z
 
       - name: Validate local Markdown links
         shell: bash
