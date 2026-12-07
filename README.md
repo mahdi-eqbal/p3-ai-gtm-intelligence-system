@@ -1,8 +1,8 @@
-﻿# P3 â€” AI-Assisted GTM Intelligence & Account Prioritization System
+# P3 — AI-Assisted GTM Intelligence & Account Prioritization System
 
 An evidence-aware GTM intelligence implementation that transforms raw B2B account data into enriched, explainable, prioritized, and operationally actionable account decisions.
 
-[![Release](https://img.shields.io/github/v/release/mahdi-eqbal/=tag)](https://github.com/mahdi-eqbal/p3-ai-gtm-intelligence-system/releases/latest)
+[![Release](https://img.shields.io/github/v/release/mahdi-eqbal/p3-ai-gtm-intelligence-system)](https://github.com/mahdi-eqbal/p3-ai-gtm-intelligence-system/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Repository Quality Checks](https://github.com/mahdi-eqbal/p3-ai-gtm-intelligence-system/actions/workflows/repository-quality.yml/badge.svg)](https://github.com/mahdi-eqbal/p3-ai-gtm-intelligence-system/actions/workflows/repository-quality.yml)
 ![Case Study](https://img.shields.io/badge/type-independent_case_study-334155)
@@ -21,6 +21,7 @@ An evidence-aware GTM intelligence implementation that transforms raw B2B accoun
 - [AI guardrails and evidence policy](docs/evidence-ai-guardrails.md)
 - [Project brief](docs/project-brief.md)
 - [Structured output schemas](schemas/)
+- [Offline export audit and review notes](docs/review-notes.md)
 - [Sample data](sample-data/)
 - [Formal test matrix](TEST-MATRIX.md)
 - [Evidence manifest](evidence/EVIDENCE-MANIFEST.md)
@@ -56,25 +57,25 @@ flowchart TD
 
 ```text
 Raw Account List
-    â†“
+    ↓
 Real / Synthetic Record Separation
-    â†“
+    ↓
 Company Enrichment
-    â†“
+    ↓
 GTM Job-Signal Monitoring
-    â†“
+    ↓
 Signal-to-Account Resolution
-    â†“
+    ↓
 Signal Context Generation
-    â†“
+    ↓
 Claygent Web Research + Structured Intelligence
-    â†“
+    ↓
 Deterministic Fit, Signal, Confidence, and Timing Scores
-    â†“
+    ↓
 Priority Tier + Human Review Gate
-    â†“
+    ↓
 Actionable Accounts or Manual Review Queue
-    â†“
+    ↓
 CSV Delivery Export
 ```
 
@@ -142,8 +143,8 @@ The latest matched signal date is converted into an explicit recency component:
 | Signal age | Timing score |
 |---|---:|
 | Within 30 days | 10 |
-| 31â€“90 days | 7 |
-| 91â€“180 days | 3 |
+| 31–90 days | 7 |
+| 91–180 days | 3 |
 | Older or unavailable | 0 |
 
 ### Human-in-the-Loop Governance
@@ -156,14 +157,14 @@ Confidence, evidence quality, uncertainty, and priority state are evaluated sepa
 
 The system produces two operational outputs:
 
-- **Actionable Accounts** â€” sufficiently supported accounts ready for downstream GTM use;
-- **Manual Review Queue** â€” accounts requiring human judgment before action.
+- **Actionable Accounts** — sufficiently supported accounts ready for downstream GTM use;
+- **Manual Review Queue** — accounts requiring human judgment before action.
 
 ![Actionable accounts view](evidence/clay/09-actionable-accounts-view.png)
 
-The actionable dataset was also validated through a downstream CSV export.
+A historical actionable dataset was exported to CSV. It is not a live prospect list; the independent audit on main evaluates it against stricter review rules.
 
-## Validated Behaviors
+## Recorded Validation Behaviors (original implementation)
 
 | Area | Validated behavior |
 |---|---|
@@ -178,7 +179,7 @@ The actionable dataset was also validated through a downstream CSV export.
 | Governance | Uncertainty-based manual-review routing |
 | Delivery | Actionable-account view, review queue, and CSV export |
 
-See the [formal test matrix](TEST-MATRIX.md) for the complete validation scope.
+See the [formal test matrix](TEST-MATRIX.md) for recorded validation and [review notes](docs/review-notes.md) for the independent export audit. The current main branch adds an offline reference validator; the live Clay configuration is unchanged.
 
 ## Evidence
 
@@ -200,13 +201,13 @@ The complete index is available in the [Evidence Manifest](evidence/EVIDENCE-MAN
 
 ```text
 p3-ai-gtm-intelligence-system/
-â”œâ”€â”€ docs/         # Project brief, ICP, scoring, implementation, and AI governance documentation
-â”œâ”€â”€ evidence/     # Clay workflow evidence and delivery exports
-â”œâ”€â”€ sample-data/  # Public-safe account data for inspection and testing
-â”œâ”€â”€ schemas/      # Structured AI output contracts
-â”œâ”€â”€ .gitignore
-â”œâ”€â”€ README.md
-â””â”€â”€ TEST-MATRIX.md
+├── docs/         # Project brief, ICP, scoring, implementation, and AI governance documentation
+├── evidence/     # Clay workflow evidence and delivery exports
+├── sample-data/  # Public-safe account data for inspection and testing
+├── schemas/      # Structured AI output contracts
+├── .gitignore
+├── README.md
+└── TEST-MATRIX.md
 ```
 
 ## How to Review the Implementation
