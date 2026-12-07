@@ -1,10 +1,12 @@
-﻿# P3 Test Matrix
+# P3 Test Matrix
 
 ## System
 
 AI-Assisted GTM Intelligence & Account Prioritization System
 
-## Validated Scenarios
+## Recorded Validation Scenarios
+
+Historical Clay validation, not a current regression run. See [review notes](docs/review-notes.md) for the independent audit and its limitations.
 
 | Test | Expected Behavior | Result |
 |---|---|---|
@@ -14,7 +16,7 @@ AI-Assisted GTM Intelligence & Account Prioritization System
 | Multiple signal records | Multiple job postings for the same account are returned through multi-row lookup | PASS |
 | Signal-to-account linkage | Job-posting signals are matched back to target accounts by domain | PASS |
 | Signal context generation | Matched job records are converted into structured context for AI analysis | PASS |
-| Signal-to-agent integration | Claygent consumes actual Clay signal context through dditionalContext | PASS |
+| Signal-to-agent integration | Claygent consumes actual Clay signal context through `additionalContext` | PASS |
 | Web research fallback | Accounts without matched Clay job signals can still be researched through web sources | PASS |
 | Evidence-aware AI | Facts, hypotheses, confidence, and uncertainty are separated | PASS |
 | ICP classification | Accounts are classified using explicit ICP rules | PASS |
